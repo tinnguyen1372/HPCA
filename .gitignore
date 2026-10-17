@@ -1,0 +1,13 @@
+*.ova
+*.exe
+*.rpt
+*.zip
+*.docx
+*.py
+Prj1/
+hello.c
+report.pl
+_docx_extract.txt
+_latest_docx.txt
+_prj0_submit.txt
+Course_Notes_export/_txt/
