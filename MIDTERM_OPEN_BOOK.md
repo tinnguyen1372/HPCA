@@ -192,6 +192,32 @@ Taken increments, stop at 11. Not-taken decrements, stop at 00. Start at 00 unle
 4. Time = cycles / frequency. Keep frequency in the same units as the counts (2 GHz and “billions of instructions” gives seconds).
 5. Speedup = old time / new time.
 
+### CPI when a percent is attached to a CPI
+
+A CPI is cycles per instruction. The only percent that can be multiplied by a per-class CPI is a fraction of **instructions**.
+
+```
+CPI = Σ (frequency_i × CPI_i)
+```
+
+If one class changes CPI and its frequency stays the same:
+
+```
+CPI_new = CPI_old − frequency × (CPI_old_for_that_class − CPI_new_for_that_class)
+```
+
+The metrics problem set says “25% of execution time” and “2% of execution time,” then asks for the CPI. That wording cannot produce a CPI. The graded reading is instruction frequency:
+
+```
+old CPI = 4.0 × 0.25 + 1.33 × 0.75 = 2.0
+FPSQR, 2% of instructions, CPI 20 → 2:  2.0 − 0.02 × (20 − 2) = 1.64
+all FP, still 25% of instructions, CPI 4 → 2:  2 × 0.25 + 1.33 × 0.75 = 1.5
+```
+
+The second design is faster. Speedup is old CPI / new CPI when the instruction count and the clock do not change.
+
+If the question really wants a time fraction, it asks for a speedup and you use Amdahl. It does not ask for a CPI.
+
 ### One-bit predictor
 
 Predict whatever happened last time. Initial prediction is not-taken if they do not say.
@@ -894,6 +920,7 @@ The posted handwritten key marks the first `ST BCEC` as a cache hit, with a note
 ## Traps that cost points
 
 - Amdahl fractions are execution-time fractions. A class that is 10% of instructions and has CPI 3 is more than 10% of time.
+- A percent next to a per-class CPI is an instruction frequency, including when the sentence says “execution time” and then asks for the CPI. Time fractions go into Amdahl, not into `frequency × CPI`.
 - Speedup is old/new for time. Latency in the numerator is the old latency.
 - Average the times. Take the geometric mean of the speedups.
 - A 2-bit counter’s prediction is the high bit **before** the update.
