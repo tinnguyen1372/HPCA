@@ -55,7 +55,19 @@ Do these in order. Stop adding new sources once you can finish a full sample exa
 3. **Work the sample exams in Canvas Files**, then the worked 2023 sample below. Past problems are the best predictor of this semester. Online questions will not ask you to draw a pipeline; they ask for a cycle, a register name, a hit/miss, or a short reason.
 4. **Build a personal trace format and use it every time.** The format in section 3 is the one that matches the posted “Example Exam, Q4” style: a state column per step, then read the answer off the last row. If you swap two bits under pressure, the format is the bug to fix, not the formula.
 5. **Rewatch any lecture whose quiz you missed.** Second pass is where fuzzy timing rules become solid. Highest-value rewatches: Lesson 4 (predictors), Lesson 7 (Tomasulo), Lesson 7b (ROB), Cache Review, Virtual Memory. For the final, add Advanced Caches, Cache Coherence, Fault Tolerance, Synchronization, and Memory Consistency.
-6. **Problem-set problems are extra**, after 1–5. They were not written by the professor, so the wording and the emphasis differ.
+6. **Problem-set problems are extra**, after 1–5. They were not written by the professor, so the wording and the emphasis differ. The sets and the worked answers are in `Problem_Sets/`. Several problem PDFs are titled “Problem Set Solutions” on the cover and still leave the answer blank; the filled answers are the `*_Solutions.pdf` files. There is no Virtual Memory problem PDF in the export, only `Virtual_Memory_Solutions.pdf`.
+
+| Set | Problems | Answers |
+| --- | --- | --- |
+| Metrics and evaluation | `Metrics_and_Evaluation.pdf` | `Metrics_and_Evaluation_Solutions.pdf` |
+| Pipelining | `Pipelining.pdf` | `Pipelining_Solutions.pdf` |
+| Branches | `Branches.pdf` | `Branches_Solutions.pdf` |
+| ILP | `ILP.pdf` | `ILP_Solutions.pdf` |
+| Instruction scheduling | `Instruction_Scheduling.pdf` | `Instruction_Scheduling_Solutions.pdf` |
+| Reorder buffer, interrupts | `Reorder_Buffer.pdf`, `Interrupts_and_Exceptions.pdf` | matching `*_Solutions.pdf` |
+| Advanced caches | `Advanced_Caches.pdf` | `Advanced_Caches_Solutions.pdf` |
+| Memory | `Memory.pdf` | `Memory_Solutions.pdf` |
+| Multiprocessing | `Multiprocessing.pdf` | `Multiprocessing_Solutions.pdf` |
 7. **Start the exam with more than 24 hours left.** The last day is for a power outage or a lockout, not for starting. If the outage happens before you have started, the course can still let you take it. If it happens after you waited until the last few hours, the score is zero.
 
 Timed practice: pick one sample problem, write only the final blank and one sentence of reason, and check it. Speed with a correct reason is the skill. A correct idea with the wrong cycle is how these exams lose points. Problem 5A on the sample is all-or-nothing: every commit cycle must be right.
