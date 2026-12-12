@@ -1,6 +1,6 @@
 # CS 6290 Open Book
 
-Use this file on your phone during the midterm or the final. Search a word (`Tomasulo`, `Amdahl`, `2-bit`, `ROB`, `TLB`, `AMAT`, `RAID`, `MTTF`, `barrier`) and follow the procedure, not a memorized number.
+Use this file on your phone during the midterm or the final. Search a word (`Tomasulo`, `Amdahl`, `2-bit`, `ROB`, `TLB`, `AMAT`, `VIPT`, `MESI`, `RAID`, `MTTF`, `barrier`) and follow the procedure, not a memorized number.
 
 Ask in this chat the way you would ask a TA: paste the problem. Say which step you are on if you are stuck. Quizzes, sample-exam problems, and “check my trace” are all in scope.
 
@@ -20,7 +20,7 @@ The midterm is every lecture through **VLIW**, plus **Cache Review** and **Virtu
 | 7b | Reorder buffer, exceptions, superscalar | `Lesson7bNotes_ReorderBuffer.pdf` | commit + flush |
 | 8 | Load/store queue, memory ordering | `Lesson8MemoryOrdering-1.pdf` | when a store hits memory |
 | 10 | Compiler ILP, unroll, inline, if-conversion | `Lesson10Notes_CompilerILP.pdf` | benefits and limits |
-| 11 | VLIW vs superscalar | `Lesson11Notes_VLIW.pdf` | compare, not a cycle trace |
+| 11 | VLIW vs superscalar | `Lesson11Notes_VLIW.pdf` | compare on midterm; unrolled schedule on final |
 | Cache Review | Locality, AMAT, mapping, LRU, write policy | `LessonCacheReview.pdf` | hit/miss trace, AMAT |
 | Virtual Memory | Pages, page tables, TLB | `LessonVirtualMemory.pdf` | translate, then the cache |
 
@@ -34,17 +34,17 @@ The 2023 sample’s 25-point cache/TLB problem is this cache-review material. Th
 
 | Lesson | Notes | On the exam |
 | --- | --- | --- |
+| Advanced caches | `LessonAdvancedCaches.pdf` | VIPT aliasing, 3Cs, MSHRs, multi-level AMAT |
 | Memory | `LessonMemory.pdf` | SRAM vs DRAM, open row, controller |
-| Storage | `LessonStorage.pdf` | disk access time |
+| Storage | `LessonStorage.pdf` | disk access time, geometry |
 | Fault tolerance | `LessonFaultTolerance.pdf` | MTTF, availability, RAID 0–6 |
 | Multi-processing | `LessonMulti-processing.pdf` | Flynn, UMA/NUMA, message passing, SMT |
+| Cache coherence | `LessonCacheCoherence.pdf` | MSI/MESI/MOESI, snooping, directory, false sharing |
 | Synchronization | `LessonSynchronization.pdf` | atomic lock, LL/SC, barrier deadlock |
 | Memory consistency | `LessonMemoryConsistency.pdf` | coherence vs consistency, SC, data races |
 | Many cores | `LessonManyCores.pdf` | mesh, sliced directory, frequency |
 
-`Equations.pdf` is the formula sheet for AMAT, MTTF, RAID, and the many-core frequency. Dependability is also Chapter 1. Multiprocessors, synchronization, and consistency are Chapter 5. Storage and RAID are Appendix D.
-
-Advanced Caches and Cache Coherence have no note file in `Course_Notes_export`. The multi-level AMAT lines in `Equations.pdf` are the piece of Advanced Caches that is written down.
+`Equations.pdf` is the formula sheet for AMAT, MTTF, RAID, and the many-core frequency. (Note: eq. 9 in `Equations.pdf` prints `L1 hitRate` as a typo for `L1 hitTime`.) Dependability is also Chapter 1. Advanced caches and memory are Chapter 2. Multiprocessors, coherence, synchronization, and consistency are Chapter 5. Storage and RAID are Appendix D.
 
 ## What to prepare, in the professor’s order
 
@@ -54,7 +54,7 @@ Do these in order. Stop adding new sources once you can finish a full sample exa
 2. **Take the Example Test on Canvas** once, early. It is practice for the online format (no drawings, typed answers, the timer).
 3. **Work the sample exams in Canvas Files**, then the worked 2023 sample below. Past problems are the best predictor of this semester. Online questions will not ask you to draw a pipeline; they ask for a cycle, a register name, a hit/miss, or a short reason.
 4. **Build a personal trace format and use it every time.** The format in section 3 is the one that matches the posted “Example Exam, Q4” style: a state column per step, then read the answer off the last row. If you swap two bits under pressure, the format is the bug to fix, not the formula.
-5. **Rewatch any lecture whose quiz you missed.** Second pass is where fuzzy timing rules become solid. Highest-value rewatches: Lesson 4 (predictors), Lesson 7 (Tomasulo), Lesson 7b (ROB), Cache Review, Virtual Memory. For the final, add Fault Tolerance, Synchronization, and Memory Consistency.
+5. **Rewatch any lecture whose quiz you missed.** Second pass is where fuzzy timing rules become solid. Highest-value rewatches: Lesson 4 (predictors), Lesson 7 (Tomasulo), Lesson 7b (ROB), Cache Review, Virtual Memory. For the final, add Advanced Caches, Cache Coherence, Fault Tolerance, Synchronization, and Memory Consistency.
 6. **Problem-set problems are extra**, after 1–5. They were not written by the professor, so the wording and the emphasis differ.
 7. **Start the exam with more than 24 hours left.** The last day is for a power outage or a lockout, not for starting. If the outage happens before you have started, the course can still let you take it. If it happens after you waited until the last few hours, the score is zero.
 
@@ -396,7 +396,9 @@ Blocks are aligned and do not overlap, so each byte lives in one block. The addr
 
 Direct-mapped checks one line, so it is fast, cheap, and energy-efficient. The miss rate suffers when two hot blocks share an index.
 
-Replacement, when the set is full: random, FIFO (oldest), LRU (untouched the longest), NMRU (remember only the most recent line, and evict one of the others at random). LRU adds a rank per line. The lecture’s encoding: rank 0 is the victim, rank N is most recent. On a fill, the victim’s rank becomes N and every other rank drops by 1.
+Replacement, when the set is full: random, FIFO (oldest), LRU (untouched the longest), NMRU (remember only the most recent line, and evict one of the others at random). LRU adds a rank per line (`0` to `A−1`, needing `log2(A)` bits per line). On a fill, the victim (`0`) becomes `A−1` and every other rank drops by 1.
+
+Per-line metadata bits (write-back, LRU): `1 (valid) + 1 (dirty) + log2(A) (LRU) + tag bits`. Multiply by total lines (`C / B`) for the whole cache.
 
 | Write policy | What it does |
 | --- | --- |
@@ -448,6 +450,44 @@ Larger pages shrink the table and waste space inside a page (internal fragmentat
 
 Translation does three things: form the page-table entry’s address, read that entry, form the physical address. The middle step can cost more than the data access itself. The TLB is a small cache of page-table entries so the common translation skips that read. It is fully associative or highly associative, typically 64–512 entries; past that, use a second-level TLB. A miss is filled by the OS (software) or by the processor (hardware). A page that is not in memory is on disk.
 
+### Advanced caches
+
+Lecture: `LessonAdvancedCaches.pdf`. Formulas: `Equations.pdf`.
+
+Three levers from `AMAT = hit time + miss rate × miss penalty`:
+
+**1. Reduce hit time**
+
+- **Pipelined caches:** overlap one hit with the next across stages (index/set → tag check & start data read → finish data read). `hit time = actual hit + wait time`.
+- **VIPT (Virtually Indexed, Physically Tagged):** index comes from the virtual address while the TLB translates the page number in parallel; tag check uses the physical tag; offset selects the byte. No context-switch flush and **no aliasing** if every index bit sits inside the page offset:
+
+```
+cache size ≤ associativity × page size
+```
+
+- **VIVT (Virtually Indexed, Virtually Tagged):** no TLB on a hit, but virtual addresses are process-specific (flush on context switch) and aliasing requires checking every write.
+- **Way prediction:** guess which way in the set holds the hit; fast on a right guess, normal set-associative lookup on a wrong guess. Helps set-associative and fully associative caches; useless for direct-mapped.
+- **Faster replacement state:** Random (fast, poor miss rate), NMRU (track only MRU, evict another at random), PLRU (1 bit per line; set to 1 on access, evict a 0; when all bits become 1, reset the others to 0).
+
+**2. Reduce miss rate — the 3 Cs (plus Coherence)**
+
+| Miss type | Cause | What reduces it |
+| --- | --- | --- |
+| Compulsory (cold) | first-ever access to a block | larger blocks, prefetching |
+| Capacity | working set exceeds cache size | larger cache |
+| Conflict | set overflows due to associativity | higher associativity |
+| Coherence (4th C) | invalidation from another core | true vs. false sharing (see Cache coherence) |
+
+- **Larger blocks:** help with spatial locality, hurt without it (fewer blocks fit, higher miss penalty).
+- **Prefetching:** compiler or hardware (stream buffer = next block, stride = distance `d`, correlating = if A then B). Good guesses cut misses; bad guesses cause cache pollution.
+- **Loop interchange:** compiler swaps inner and outer loops so matrix accesses are sequential.
+
+**3. Reduce miss penalty**
+
+- **Non-blocking cache (memory-level parallelism):** supports **hit-under-miss** and **miss-under-miss** using **MSHRs** (Miss Status Handling Registers, typically 16–32). A **true miss** allocates a new MSHR; a **half-miss** (same block already in flight) attaches to the existing MSHR.
+- **Multi-level hierarchy:** L1 is small/fast; L2/L3 catch L1 misses. `MPKI = misses per 1000 instructions`.
+- **Inclusion policy:** **inclusive** (in L1 ⇒ must be in L2; needs an inclusion bit), **exclusive** (in L1 ⇒ not in L2), or neither (NINE).
+
 ### Memory
 
 Lecture: `LessonMemory.pdf`.
@@ -468,6 +508,16 @@ One magnetic-disk access:
 
 ```
 time = seek + rotational latency + sector read + controller + I/O bus + queue
+```
+
+Geometry and worst-case numbers:
+
+```
+heads            = 2 × platters   (one per surface)
+rotation time    = 60 / RPM
+sector read time = rotation time / sectors per track
+worst-case seek  = (tracks − 1) × time per cylinder
+worst-case rot.  = 1 full rotation   (average = 1/2 rotation)
 ```
 
 Seek moves the head to the cylinder. Rotational latency waits for the sector. The controller checks the sector. The bus carries it. Only one access runs at a time, so the queue is the wait for that turn.
@@ -570,9 +620,60 @@ A shared-memory program locks a location so one core owns it, and hits a barrier
 
 Hardware for “many threads” comes in three shapes: cores that share one physical address space, threads that time-share one core, and hardware multithreading. Hardware multithreading is coarse-grained, fine-grained, or simultaneous (SMT). SMT issues several threads in the same cycle. The extra hardware is another program counter, another RAT, and another set of architectural registers. That is close to the cost of a fine-grained multithreaded core.
 
-SMT threads share the cache. Sharing a value is then a hit. They also split the capacity, so they can thrash each other.
+SMT threads share the cache. Sharing a value is then a hit. They also split the capacity, so they can thrash each other. Co-schedule threads whose combined working sets fit in the shared L1; run any thread whose working set already exceeds L1 by itself.
 
 VIVT (virtually indexed, virtually tagged) plus SMT returns the wrong data: two threads can use the same virtual address for different memory. VIPT and PIPT tag with the physical address, and the TLB has to know which thread the translation belongs to. The same three names are the overlap question in the cache section: PIPT waits for the TLB, VIPT can start the index during the TLB lookup when the index sits inside the page offset, VIVT does not need the TLB to find the line.
+
+### Cache coherence
+
+Lecture: `LessonCacheCoherence.pdf`.
+
+Three requirements for coherence (all to the **same** memory address):
+
+1. A read returns the last valid write.
+2. A write by one core is eventually visible to reads by other cores.
+3. All cores agree on the order of writes to the same location (write serialization).
+
+Private write-through caches alone are **not** coherent.
+
+**Write-update vs. write-invalidate**
+
+- **Write-update:** broadcast every write so other caches update their copies. Good when one core writes and another reads often. Adding a dirty bit delays memory writes until eviction.
+- **Write-invalidate:** broadcast an invalidation so other copies become `I`. Good for bursts of writes to one address, writes to different words in the same block, and threads migrating across cores. All modern processors use write-invalidate.
+
+**Cache-to-cache transfer** (when another core holds `M` and you read): **abort-and-retry** costs two memory latencies; **intervention** (modern processors) lets the owning cache supply the data directly on the bus.
+
+**Protocols**
+
+| State | Meaning |
+| --- | --- |
+| **M** (Modified) | only valid copy; dirty (memory is stale); must supply data on remote read and write back on eviction |
+| **O** (Owned, MOSI/MOESI) | dirty and shared; supplies data on remote reads and writes back on eviction, avoiding memory writes on M→S |
+| **E** (Exclusive, MESI/MOESI) | only valid copy, clean; can upgrade E→M silently without a bus transaction |
+| **S** (Shared) | clean copy; at least one cache has it; writing requires an invalidation on the bus |
+| **I** (Invalid) | not valid (note: in direct-mapped trace problems, an invalidated line keeps its old tag) |
+
+**MESI transitions (2-core snooping trace rules)**
+
+- Read miss, no other cache has it → fill **E**.
+- Read miss, another cache has it (E, S, or M) → both end in **S** (if M, it intervenes and writes back).
+- Store miss (or store hit in S) → invalidate other copies (**I**, tag stays), writer becomes **M**.
+- Store hit in E → silently becomes **M**.
+- Evicting an M line writes it back to memory; evicting S or E silently drops it.
+
+**Impossible states (2-core MESI)**
+
+- One core in **S** and the other in **I** for the same block (without a third core or an eviction of the other copy): invalidating the other core required a write, which would leave the writer in **M**, not **S**.
+- Both cores in **I** for a block both held: invalidating both requires a writer, and there is no third core.
+
+**Directory-based coherence**
+
+Snooping broadcasts on a single bus and does not scale past ~16 cores. A directory is distributed in slices across cores. Each entry holds `1 dirty bit + 1 present bit per core` (tracking valid copies only), and requests require acknowledgements.
+
+**Coherence misses (4th C)**
+
+- **True sharing:** different cores access the same word, and a write invalidates the other core's copy.
+- **False sharing:** different cores access **different** words that happen to sit in the same cache block, causing invalidations anyway.
 
 ### Synchronization
 
@@ -604,6 +705,8 @@ The naive barrier:
 That deadlocks on the next use. A fast thread can come around again and set release back to 0 before a slow thread has observed the 1. Both then wait for a release that nobody will set.
 
 A reusable barrier waits for the flag to flip, not for the value 1. Each generation expects the opposite sense from the generation before it, so a late observer of the old sense cannot confuse it with the next one.
+
+**Sense-reversal ordering trap:** the last arriving thread must reset `cnt = 0` **before** setting `rel = locSense`. If `rel = locSense` runs first, another thread can wake up, finish its work, re-enter the next barrier, and increment `cnt` past `tot` before `cnt = 0` executes — then `cnt == tot` is never hit and all threads deadlock on the next barrier.
 
 ### Memory consistency
 
@@ -799,6 +902,10 @@ The posted handwritten key marks the first `ST BCEC` as a cache hit, with a note
 - A lock’s check and its acquire are one atomic instruction. A load now and a store later lets two cores both see the lock free.
 - The naive barrier deadlocks when a fast thread re-enters and clears the release flag before a slow thread has seen it. The reusable barrier waits for the flag to flip.
 - Coherence is one address. Consistency is the order across addresses. A data-race-free program matches sequential consistency on a relaxed machine.
+- VIPT has no aliasing only when `cache size ≤ associativity × page size` (every index bit sits inside the page offset).
+- In MESI, a read miss with no sharer fills **E** (not S); an invalidated line keeps its old tag.
+- In a sense-reversal barrier, `cnt = 0` must happen **before** `rel = locSense`, or a fast thread can re-enter and push `cnt` past `tot`.
+- For SMT with a shared L1, co-schedule threads whose combined working sets fit in L1; run a thread whose working set already exceeds L1 alone.
 - More cores at a fixed power budget lower the frequency: `f_new = f_old × (N_old / N_new) ^ (1/3)`. The parallel speedup and the slower clock both go into the new time.
 
 ## Blank trace templates
