@@ -1,32 +1,50 @@
-# CS 6290 Midterm Open Book
+# CS 6290 Open Book
 
-Use this file on your phone during the exam. Search a word (`Tomasulo`, `Amdahl`, `2-bit`, `ROB`, `TLB`) and follow the procedure, not a memorized number.
+Use this file on your phone during the midterm or the final. Search a word (`Tomasulo`, `Amdahl`, `2-bit`, `ROB`, `TLB`, `AMAT`, `RAID`, `MTTF`, `barrier`) and follow the procedure, not a memorized number.
 
 Ask in this chat the way you would ask a TA: paste the problem. Say which step you are on if you are stuck. Quizzes, sample-exam problems, and “check my trace” are all in scope.
 
 ## Scope
 
-Watch every lecture through **VLIW** (Lesson 11).
+The midterm is every lecture through **VLIW**, plus **Cache Review** and **Virtual Memory**. The final retests the midterm and adds the later lessons.
 
-| Lesson | Topic | On the exam |
+| Lesson | Topic | Notes | On the exam |
+| --- | --- | --- | --- |
+| 1 | Architecture, Moore, power, cost, memory wall | `Lesson1Notes-1_Introduction.pdf` | formulas and tradeoffs |
+| 2 | Latency, throughput, benchmarks, Iron Law, Amdahl | `Lesson2Notes_Metricsand Evaluation.pdf` | calculation problems |
+| 3 | 5-stage pipeline, stalls, hazards | `Lesson3Notes_Pipelining.pdf` | short reasoning |
+| 4 | Branch predictors, BTB, BHT, gshare/pshare, RAS | `Lesson4Notes_Branches.pdf` | trace a predictor |
+| 5 | Predication | `Lesson5Notes_Predication.pdf` | when to use it |
+| 6 | ILP, renaming, RAT | `Lesson6Notes_ILP.pdf` | compute ILP |
+| 7 | Tomasulo | `Lesson7Notes_Instruction_Scheduling.pdf` | cycle table |
+| 7b | Reorder buffer, exceptions, superscalar | `Lesson7bNotes_ReorderBuffer.pdf` | commit + flush |
+| 8 | Load/store queue, memory ordering | `Lesson8MemoryOrdering-1.pdf` | when a store hits memory |
+| 10 | Compiler ILP, unroll, inline, if-conversion | `Lesson10Notes_CompilerILP.pdf` | benefits and limits |
+| 11 | VLIW vs superscalar | `Lesson11Notes_VLIW.pdf` | compare, not a cycle trace |
+| Cache Review | Locality, AMAT, mapping, LRU, write policy | `LessonCacheReview.pdf` | hit/miss trace, AMAT |
+| Virtual Memory | Pages, page tables, TLB | `LessonVirtualMemory.pdf` | translate, then the cache |
+
+All of those files are in `Course_Notes_export`. There is no Lesson 9 file (the numbers jump from 8 to 10).
+
+Hennessy & Patterson, *Computer Architecture: A Quantitative Approach*: **Chapter 1, Chapter 3, Appendix C** for the pipeline and ILP half. Caches and virtual memory are **Chapter 2** and **Appendix B**.
+
+The 2023 sample’s 25-point cache/TLB problem is this cache-review material. The worked trace is in the worked sample below.
+
+### Final, after the midterm
+
+| Lesson | Notes | On the exam |
 | --- | --- | --- |
-| 1 | Architecture, Moore, power, cost, memory wall | formulas and tradeoffs |
-| 2 | Latency, throughput, benchmarks, Iron Law, Amdahl | calculation problems |
-| 3 | 5-stage pipeline, stalls, hazards | short reasoning |
-| 4 | Branch predictors, BTB, BHT, gshare/pshare, RAS | trace a predictor |
-| 5 | Predication | when to use it |
-| 6 | ILP, renaming, RAT | compute ILP |
-| 7 | Tomasulo | cycle table |
-| 7b | Reorder buffer, exceptions, superscalar | commit + flush |
-| 8 | Load/store queue, memory ordering | when a store hits memory |
-| 10 | Compiler ILP, unroll, inline, if-conversion | benefits and limits |
-| 11 | VLIW vs superscalar | compare, not a cycle trace |
+| Memory | `LessonMemory.pdf` | SRAM vs DRAM, open row, controller |
+| Storage | `LessonStorage.pdf` | disk access time |
+| Fault tolerance | `LessonFaultTolerance.pdf` | MTTF, availability, RAID 0–6 |
+| Multi-processing | `LessonMulti-processing.pdf` | Flynn, UMA/NUMA, message passing, SMT |
+| Synchronization | `LessonSynchronization.pdf` | atomic lock, LL/SC, barrier deadlock |
+| Memory consistency | `LessonMemoryConsistency.pdf` | coherence vs consistency, SC, data races |
+| Many cores | `LessonManyCores.pdf` | mesh, sliced directory, frequency |
 
-Textbook: **Chapter 1, Chapter 3, Appendix C**.
+`Equations.pdf` is the formula sheet for AMAT, MTTF, RAID, and the many-core frequency. Dependability is also Chapter 1. Multiprocessors, synchronization, and consistency are Chapter 5. Storage and RAID are Appendix D.
 
-There is no Lesson 9 file in `Course_Notes_export` (the numbers jump from 8 to 10).
-
-The 2023 sample exam also has a 25-point cache/TLB problem. That material is Chapter 2 / the memory appendix, which the reading list does not name. Practice it anyway. Past exams are the closest picture of the question style, and that problem is a large fraction of that exam. RAID, MTTF, and many-core formulas in `Equations.pdf` are outside this midterm.
+Advanced Caches and Cache Coherence have no note file in `Course_Notes_export`. The multi-level AMAT lines in `Equations.pdf` are the piece of Advanced Caches that is written down.
 
 ## What to prepare, in the professor’s order
 
@@ -34,9 +52,9 @@ Do these in order. Stop adding new sources once you can finish a full sample exa
 
 1. **Redo every in-lecture quiz** until you can produce each step with the lecture closed. The exam is those quizzes with new numbers.
 2. **Take the Example Test on Canvas** once, early. It is practice for the online format (no drawings, typed answers, the timer).
-3. **Work the sample exams in Canvas Files**, then the 2023 sample worked in section 4 below. Past problems are the best predictor of this semester. Online questions will not ask you to draw a pipeline; they ask for a cycle, a register name, a hit/miss, or a short reason.
+3. **Work the sample exams in Canvas Files**, then the worked 2023 sample below. Past problems are the best predictor of this semester. Online questions will not ask you to draw a pipeline; they ask for a cycle, a register name, a hit/miss, or a short reason.
 4. **Build a personal trace format and use it every time.** The format in section 3 is the one that matches the posted “Example Exam, Q4” style: a state column per step, then read the answer off the last row. If you swap two bits under pressure, the format is the bug to fix, not the formula.
-5. **Rewatch any lecture whose quiz you missed.** Second pass is where fuzzy timing rules become solid. Highest-value rewatches: Lesson 4 (predictors), Lesson 7 (Tomasulo), Lesson 7b (ROB).
+5. **Rewatch any lecture whose quiz you missed.** Second pass is where fuzzy timing rules become solid. Highest-value rewatches: Lesson 4 (predictors), Lesson 7 (Tomasulo), Lesson 7b (ROB), Cache Review, Virtual Memory. For the final, add Fault Tolerance, Synchronization, and Memory Consistency.
 6. **Problem-set problems are extra**, after 1–5. They were not written by the professor, so the wording and the emphasis differ.
 7. **Start the exam with more than 24 hours left.** The last day is for a power outage or a lockout, not for starting. If the outage happens before you have started, the course can still let you take it. If it happens after you waited until the last few hours, the score is zero.
 
@@ -88,6 +106,39 @@ Static power (leakage) rises as voltage falls, so voltage has a floor.
 ```
 geomean = (s1 × s2 × … × sn) ^ (1/n)
 ```
+
+**AMAT** (one level)
+
+```
+AMAT = hit time + miss rate × miss penalty
+miss time = hit time + miss penalty
+AMAT = hit rate × hit time + miss rate × miss time
+```
+
+Next level’s miss rate in the penalty is the **local** miss rate (misses at that level / accesses that reached that level).
+
+```
+L1 miss penalty = L2 hit time + L2 local miss rate × L2 miss penalty
+global hit rate = 1 − (misses at this level / all memory accesses)
+local hit rate  = hits at this level / accesses to this level
+```
+
+**Dependability**
+
+```
+MTTF of one disk = 1 / f
+Availability = MTTF / (MTTF + MTTR)
+```
+
+`MTTF` is how long service stays up. Availability is the fraction of time it is up. RAID formulas are in the fault-tolerance procedure. The array’s number is `MTTDL` (time to data loss). A disk’s number is `MTTF`.
+
+**Many-core frequency**, fixed chip power, voltage tracking frequency. Dynamic power above scales as `V² × f`, which is `f³` when voltage tracks frequency. The constant `½` and the activity factor do not change that.
+
+```
+f_new = f_old × (N_old / N_new) ^ (1/3)
+```
+
+New time is the Amdahl time at that core count, stretched by `f_old / f_new`.
 
 **2-bit saturating counter**
 
@@ -321,7 +372,40 @@ VLIW ISA extras you should be able to name: normal opcodes, predication, lots of
 
 Examples: Itanium (complicated, weak on irregular code), DSP processors (strong performance and energy on regular code).
 
-### Caches and TLBs (on the 2023 sample; practice it)
+### Caches and TLBs
+
+Lecture: `LessonCacheReview.pdf`, `LessonVirtualMemory.pdf`. The 2023 sample is the worked trace below.
+
+Temporal locality: an address used recently will be used again. Spatial locality: a neighbor of a used address will be used. The cache is small so it can be fast, so some accesses miss and go to memory.
+
+```
+AMAT = hit time + miss rate × miss penalty
+```
+
+Hit time wants a small, simple cache. Miss rate wants a large or smart one. Miss penalty is tens or hundreds of cycles. A good cache has hit time far below miss time, and a hit rate near 1. The lecture’s L1 ballpark, if the problem gives none: 16–64 KB, hit rate about 90%, hit time 1–3 cycles.
+
+Block size is a power of 2, large enough to catch spatial locality (usually 32–128 bytes, and at least as big as the widest access), and small enough that many blocks fit. A 1-byte block misses spatial locality. A non-power-of-2 size complicates the index. A block so big that only two lines fit throws away most of the cache.
+
+Blocks are aligned and do not overlap, so each byte lives in one block. The address splits into a block offset and a block number. The tag is the high part of the block number, and it always keeps at least one bit of that number. A valid bit of 0 is a miss even when the tag matches.
+
+| Organization | Where a block may go |
+| --- | --- |
+| Direct-mapped | one line. Same as 1-way. Index = low bits of the block number, and those bits are not stored |
+| N-way set associative | any of N lines in one set |
+| Fully associative | any line. No index. Same as N-way with one set |
+
+Direct-mapped checks one line, so it is fast, cheap, and energy-efficient. The miss rate suffers when two hot blocks share an index.
+
+Replacement, when the set is full: random, FIFO (oldest), LRU (untouched the longest), NMRU (remember only the most recent line, and evict one of the others at random). LRU adds a rank per line. The lecture’s encoding: rank 0 is the victim, rank N is most recent. On a fill, the victim’s rank becomes N and every other rank drops by 1.
+
+| Write policy | What it does |
+| --- | --- |
+| Write allocate | a store miss installs the block |
+| No write allocate | a store miss updates memory and leaves the cache alone |
+| Write-through | a store updates cache and memory together |
+| Write-back | memory is updated when a dirty block is evicted |
+
+Write-allocate is paired with write-back. A dirty bit of 1 means the block must be written back on replacement. Dirty 0 means the copy in memory is still good.
 
 Given: cache bytes `C`, block bytes `B`, associativity `A` (direct-mapped means `A = 1`), address bits `N`, page bytes `P`.
 
@@ -351,6 +435,207 @@ If every index bit sits inside the page offset, the index is identical in the vi
 3. Cache hit if that set already holds that tag. A miss replaces the block in a direct-mapped set. Write-allocate means a store miss also installs the block. The block’s identity is tag + index. The offset only picks the byte inside the block.
 
 Keep a one-line map of `set → tag` and update it on every miss. That map is the whole problem.
+
+**Pages.** The lecture’s mapping uses 4 KB pages and 4 KB frames. The virtual page number is the high bits; the page offset is the low bits and is copied unchanged into the physical address. The page table turns the page number into a frame number.
+
+```
+page table bytes = (virtual memory bytes / page bytes) × bytes per entry
+```
+
+A flat table has an entry for every virtual page, including the ones nobody uses. A multi-level table splits the page number into an outer index and an inner index, so unused ranges have no inner table.
+
+Larger pages shrink the table and waste space inside a page (internal fragmentation). Smaller pages grow the table. The compromise in the lecture is a few KB to a few MB.
+
+Translation does three things: form the page-table entry’s address, read that entry, form the physical address. The middle step can cost more than the data access itself. The TLB is a small cache of page-table entries so the common translation skips that read. It is fully associative or highly associative, typically 64–512 entries; past that, use a second-level TLB. A miss is filled by the OS (software) or by the processor (hardware). A page that is not in memory is on disk.
+
+### Memory
+
+Lecture: `LessonMemory.pdf`.
+
+SRAM keeps its bits while power is on, uses more transistors, and is the fast memory (caches). DRAM leaks and must be refreshed, and it is the dense memory (main memory).
+
+A DRAM chip is a grid. A row decoder opens one row; a column decoder picks bits out of that open row. Keeping the row open and reading several columns is fast page mode, so consecutive addresses in the same row are cheaper than random ones.
+
+The processor reaches DRAM through a memory controller. An on-chip controller wants a standard DRAM part, which makes the DRAM less free to change.
+
+### Storage
+
+Lecture: `LessonStorage.pdf`.
+
+Storage is larger and slower than main memory. Throughput is still climbing. Latency is barely moving.
+
+One magnetic-disk access:
+
+```
+time = seek + rotational latency + sector read + controller + I/O bus + queue
+```
+
+Seek moves the head to the cylinder. Rotational latency waits for the sector. The controller checks the sector. The bus carries it. Only one access runs at a time, so the queue is the wait for that turn.
+
+Capacity has grown fast. Seek has crept down. Rotation, the controller, and the bus have improved more than seek has. Optical discs (CD, DVD) are the same shape of device, and because they are portable they are standardized, which slows their improvement. Tape is sequential backup: huge, and you read it in order.
+
+An SSD is DRAM plus a battery (fast, expensive) or flash (transistors, low power). A hybrid drive uses the flash as a cache in front of the magnetic disk.
+
+I/O devices hang off a bus. The bus is standardized so many devices share it, so the bus improves slowly.
+
+### Fault tolerance and RAID
+
+Lecture: `LessonFaultTolerance.pdf`. Formulas: `Equations.pdf`.
+
+A fault is a module that can misbehave (an adder whose 5+3 is 7). An error is that fault actually happening. A failure is the system’s delivered service departing from the service you specified. A fault that is never asked to run is not an error. An error whose bad result is never used is not a failure. A latent error is sitting there; it is effective once it has been activated.
+
+| | What you measure |
+| --- | --- |
+| Reliability | how long service stays up, continuously. That length is the MTTF |
+| Availability | fraction of time service is up: `MTTF / (MTTF + MTTR)` |
+
+One year up and one year down: availability 50%, reliability 1 year. One month up and one month down, for two years: availability still 50%, reliability 1 month.
+
+Cause: hardware, design (a bug), operation (a person’s mistake), environment (power, fire). Duration: permanent, intermittent, or transient. Some faults never become errors.
+
+Three levers. Avoid the fault. Tolerate it so it does not become a failure (ECC, redundancy). Repair it faster, which raises availability and does not raise MTTF.
+
+Checkpointing saves state on a timer and restores it when an error is detected. It covers transient and intermittent faults. A restore that takes too long is itself a service interruption. Two copies that compare and roll back on a mismatch detect one bad module and do not know which copy was right. Three or more copies take the majority, so one bad module is corrected. N=2 detects one fault. N=3 corrects one. N=5 corrects two.
+
+Parity stores one extra bit, the XOR of the data bits. A flipped bit makes the check fail. Parity does not say which bit. ECC corrects one bit and detects two.
+
+RAID replaces one disk with several. Each disk still has its own ECC. The goal is to keep reading and writing through a bad sector or a dead disk, and to go faster.
+
+`f` is one disk’s failure rate. That disk’s `MTTF = 1/f`. N disks fail at `N × f`. The array’s time-to-data-loss is `MTTDL`.
+
+**RAID 0.** Striping. N disks look like one bigger disk. About N times the throughput, and a shorter queue. Any disk death loses data.
+
+```
+MTTDL = MTTF / N
+```
+
+**RAID 1.** A second disk mirrors the first. A read can use either disk (about 2× read throughput). A write goes to both (write throughput of one disk). Any single disk can die.
+
+```
+no repair:  MTTDL = MTTF / 2 + MTTF
+with repair: MTTDL = (MTTF / 2) × (MTTF / MTTR)
+```
+
+**RAID 4.** Block striping like RAID 0 on N−1 disks, plus one parity disk. A dead disk is rebuilt by XOR of the survivors and the parity. A read hits one data disk, so read throughput matches N−1 disks. A write updates the data disk and the parity disk, and the one parity disk is on every write, so write throughput is half of one disk. That parity bottleneck is why RAID 5 exists.
+
+```
+no repair:   MTTDL = MTTF / N + MTTF / (N − 1)
+with repair: MTTDL = (MTTF / N) × (MTTF / (N − 1)) × (1 / MTTR)
+```
+
+The first term is the time until the first disk dies. The second term is the further time until a second disk dies. Added together, that is the time to data loss when the dead disk is never replaced. With repair, data is lost only when the second disk dies before that repair finishes.
+
+Small-write parity, without reading the whole stripe:
+
+```
+new parity = old parity XOR old data XOR new data
+```
+
+**RAID 5.** The same parity, rotated across every disk, so there is no single parity disk. Read throughput is about N disks. A small write is read-old-data, read-old-parity, write-new-data, write-new-parity, so write throughput is about `N/4` of one disk. The MTTDL formulas match RAID 4.
+
+**RAID 6.** Two different parity blocks per stripe (one parity, one check block). One dead disk uses the parity. Two dead disks are solved from the two checks. It survives two failures. The extra disk costs more than RAID 5, and a second failure before the first repair is already rare.
+
+### Multiprocessors
+
+Lecture: `LessonMulti-processing.pdf`.
+
+Shared memory: cores communicate by writing memory, and the program has to keep two cores off the same location at once. Distributed memory: cores communicate by messages.
+
+| Flynn | Meaning | Where you see it |
+| --- | --- | --- |
+| SISD | one instruction, one data | one core |
+| SIMD | one instruction, many data | a vector unit |
+| MISD | many instructions, one data | a stream processor, rarely built |
+| MIMD | many instructions, many data | a multiprocessor |
+
+A single core runs out of frequency and out of issue width. Parallel programs are harder to write and to debug, and speedup is hard to hold.
+
+UMA, also called an SMP: every core has a cache, and they share one main memory. It works for a small machine, under about 16 cores. Past that the memory is big and therefore slow, it sees too many accesses per second, and the cores contend for its bandwidth.
+
+NUMA: each core has a cache and a slice of main memory. Its own slice is fast, and bandwidth grows as cores are added. The OS should put core N’s stack and data pages in core N’s slice.
+
+A cluster (a multi-computer) shares nothing. Each machine has its own cache, memory, and a network interface. The program decides which core owns which part of the array, and a message has to be acknowledged.
+
+| | Message passing | Shared memory |
+| --- | --- | --- |
+| Communication | the program sends it | a store is the send |
+| Data placement | the program places it | the system places it |
+| Hardware | simple | a lot of it |
+| Correctness | harder | easier than messages |
+| Performance | hard | very hard |
+| Lines of code for placement | more | fewer |
+| Synchronization code | none | locks and barriers |
+
+A shared-memory program locks a location so one core owns it, and hits a barrier so every core finishes the step before any core starts the next one.
+
+Hardware for “many threads” comes in three shapes: cores that share one physical address space, threads that time-share one core, and hardware multithreading. Hardware multithreading is coarse-grained, fine-grained, or simultaneous (SMT). SMT issues several threads in the same cycle. The extra hardware is another program counter, another RAT, and another set of architectural registers. That is close to the cost of a fine-grained multithreaded core.
+
+SMT threads share the cache. Sharing a value is then a hit. They also split the capacity, so they can thrash each other.
+
+VIVT (virtually indexed, virtually tagged) plus SMT returns the wrong data: two threads can use the same virtual address for different memory. VIPT and PIPT tag with the physical address, and the TLB has to know which thread the translation belongs to. The same three names are the overlap question in the cache section: PIPT waits for the TLB, VIPT can start the index during the TLB lookup when the index sits inside the page offset, VIVT does not need the TLB to find the line.
+
+### Synchronization
+
+Lecture: `LessonSynchronization.pdf`.
+
+A lock is a location in shared memory. The critical section runs completely, on one core at a time (mutual exclusion). Entering requires the lock. A core that finds it held spins until it is free, then releases it at the end of the section.
+
+The check and the acquire have to be one atomic step. A plain load followed by a later store lets two cores both observe “free” and both enter.
+
+| Atomic op | How the lock uses it | Cost |
+| --- | --- | --- |
+| Atomic exchange | swap a “held” value in. If the old value was free, you own it | keeps storing while it spins, so it keeps hitting the bus |
+| Test-and-set | test, and write only when it was free | one instruction that is both a load and a store, which a pipeline does not want |
+| Load-linked / store-conditional | LL is a load that also records the address in the link register. SC stores only if the computed address still matches that register | SC fails if another core has already done an LL; you retry |
+
+LL/SC can implement the lock, and a short atomic update can be the LL/SC pair itself with no lock around it.
+
+Spinning on the atomic op floods the bus, and the core that owns the lock slows down with everyone else. Test-and-test-and-set: spin with an ordinary load until the cached copy says free, then do one exchange. While it spins, the check hits in the cache.
+
+A barrier holds every thread until all of them have arrived. It needs a counter of arrivals and a release flag.
+
+The naive barrier:
+
+1. The first arrival sets release to 0.
+2. Each arrival increments the count.
+3. The last arrival sets release to 1.
+4. Everyone else spins until release is 1.
+
+That deadlocks on the next use. A fast thread can come around again and set release back to 0 before a slow thread has observed the 1. Both then wait for a release that nobody will set.
+
+A reusable barrier waits for the flag to flip, not for the value 1. Each generation expects the opposite sense from the generation before it, so a late observer of the old sense cannot confuse it with the next one.
+
+### Memory consistency
+
+Lecture: `LessonMemoryConsistency.pdf`.
+
+Coherence orders every core’s accesses to **one** address. Consistency orders accesses to **different** addresses. An out-of-order core, a data-ready flag, and thread exit can all make the program order and the order other cores observe come apart. Consistency is the extra rule that stops that.
+
+Sequential consistency: each core’s accesses appear in its program order, and the cores are interleaved in some order. The slow implementation starts the next access only after the previous one has finished. The usable implementation may reorder loads, watches the coherence traffic from other cores, and repairs the order when that traffic shows the interleaving would break sequential consistency.
+
+A relaxed model tells the programmer that ordinary loads and stores are not sequentially consistent. The order the lecture still wants written in program order is a read of A followed by a read of B. What restores order on the machine is a synchronization operation. The relaxed models in the lecture all have those operations.
+
+A data race is accesses to the same address from different cores with no synchronization ordering them. A data-race-free program behaves the same on every consistency model, so you debug it under sequential consistency and run it on the relaxed machine. A program with a data race can do anything.
+
+### Many cores
+
+Lecture: `LessonManyCores.pdf`. Frequency formula: `Equations.pdf`.
+
+More cores means more coherence traffic. A shared bus saturates. A mesh (a network on chip) replaces the bus: each added core adds links, so throughput grows with the cores. A torus is that mesh with the opposite edges joined.
+
+Coherence then has to be a directory, and the directory has to scale. It is sliced across the cores the same way the last-level cache is sliced. A partial directory keeps entries only for blocks that sit in at least one cache. When a slice is full, LRU evicts an entry, and that eviction invalidates the block. The resulting miss is an invalidation from replacement.
+
+Pins off the chip do not grow as fast as the core count. The last-level cache is shared, distributed, and larger as cores are added, so more of the traffic stays on chip. Slicing that cache by a round-robin of blocks scatters a page. Slicing by a round-robin of page numbers keeps a page’s lines together.
+
+The chip’s power budget is divided by the core count, so each core’s voltage and frequency drop. Cores that are actually busy can be boosted. With voltage tracking frequency, power per core tracks `f³`:
+
+```
+f_new = f_old × (N_old / N_new) ^ (1/3)
+```
+
+The parallel portion of the program uses Amdahl: a fraction that can run on X cores contributes `fraction / X` to the new time, and the rest of the original time stays. That new time is then stretched by `f_old / f_new`, because the clock is slower.
+
+The OS also has to place the thread on a core. SMT and a shared cache make the wrong core a performance bug.
 
 ## Worked sample (23 Sep 2023)
 
@@ -506,6 +791,15 @@ The posted handwritten key marks the first `ST BCEC` as a cache hit, with a note
 - A store becomes visible to memory at commit.
 - Direct-mapped: one block per index. A miss overwrites it. Two addresses with the same index and different tags cannot both be resident.
 - VLIW hardware does not schedule. If the question asks who checks dependences, the answer is the compiler.
+- AMAT’s short form multiplies the miss penalty by the miss rate. The local miss rate’s denominator is the accesses that reached that cache, which for L2 is the L1 misses.
+- A valid bit of 0 misses even when the tag matches. Write-back updates memory when a dirty block is replaced. Write-through updates memory on the store.
+- Page-table size divides the virtual memory by the page size, then multiplies by the entry size. Physical memory is the wrong numerator.
+- Availability can match while reliability does not. One year up and one year down has the same 50% availability as one month up and one month down, and a much longer MTTF.
+- RAID 0’s MTTDL is `MTTF / N`. Adding disks makes that worse. RAID 1 with repair is `(MTTF / 2) × (MTTF / MTTR)`, which is the no-repair sum only when you forget the repair.
+- A lock’s check and its acquire are one atomic instruction. A load now and a store later lets two cores both see the lock free.
+- The naive barrier deadlocks when a fast thread re-enters and clears the release flag before a slow thread has seen it. The reusable barrier waits for the flag to flip.
+- Coherence is one address. Consistency is the order across addresses. A data-race-free program matches sequential consistency on a relaxed machine.
+- More cores at a fixed power budget lower the frequency: `f_new = f_old × (N_old / N_new) ^ (1/3)`. The parallel speedup and the slower clock both go into the new time.
 
 ## Blank trace templates
 
@@ -531,4 +825,20 @@ instr  deps (who writes each source)  issue  exec  write  commit  why it waited
 
 ```
 addr  tag  index  offset  set held  cache hit?  page  tlb hit?  set now holds
+```
+
+**Disk**
+
+```
+seek + rotation + sector read + controller + bus + queue
+```
+
+**RAID** (`MTTF = 1/f` for one disk)
+
+```
+RAID0:              MTTDL = MTTF / N
+RAID1 no repair:    MTTDL = MTTF/2 + MTTF
+RAID1 with repair:  MTTDL = (MTTF/2) × (MTTF/MTTR)
+RAID4/5 no repair:  MTTDL = MTTF/N + MTTF/(N−1)
+RAID4/5 with repair: MTTDL = (MTTF/N) × (MTTF/(N−1)) × (1/MTTR)
 ```
